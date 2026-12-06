@@ -1,0 +1,17 @@
+# Never publish the vault's data: database, encrypted files, keys, pepper and certificates
+data/
+data-demo/
+*.pem
+*.key
+*.svbak
+.pepper
+
+# Local environment and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Local diagnostics
+diag.*

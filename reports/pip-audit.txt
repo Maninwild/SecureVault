@@ -1,0 +1,5 @@
+pip-audit - known vulnerabilities in the libraries SecureVault uses (2026-12-06 12:23 UTC)
+
+Checked requirements.txt against the PyPI / OSV advisory databases (newest versions allowed by requirements.txt).
+
+Result: No known vulnerabilities found

@@ -1,0 +1,81 @@
+Semgrep 1.186.0 - rules: semgrep-rules python/flask, python/lang/security, python/cryptography, javascript/browser, javascript/lang/security (2026-12-06 12:23 UTC)
+
+Result: 35 findings, all reviewed. None is exploitable:
+  render-template-string (3): every template is fixed text in the code; user data is only passed as auto-escaped variables, never into template source (no template injection).
+  make-response-with-unknown-content (5): the responses are those auto-escaped templates, plus /ca.crt, which returns the vault's own public certificate with an explicit file type.
+  formatted-sql-query / tainted-sql-string (4): startup schema upgrade and demo reset with fixed table names; the audit message is stored with a ? placeholder.
+  insecure-innerhtml / insecure-document-method (18): Pipeline page inserts only fixed simulation text, passed through an HTML-escaping function; the upload dialog sets the file name with textContent.
+  js-open-redirect-from-function (2): passkey.js follows a "next" address that the vault's own server sets with url_for() to a fixed internal page.
+  sha1, dynamic-urllib, subprocess (3): same items as Bandit, reviewed there.
+
+----- findings -----
+app.py:165  formatted-sql-query  (WARNING)
+    Detected possible formatted SQL query. Use parameterized queries instead.
+app.py:166  formatted-sql-query  (WARNING)
+    Detected possible formatted SQL query. Use parameterized queries instead.
+app.py:489  insecure-hash-algorithm-sha1  (WARNING)
+    Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA25
+app.py:493  dynamic-urllib-use-detected  (WARNING)
+    Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read ar
+app.py:721  render-template-string  (WARNING)
+    Found a template created with string formatting. This is susceptible to server-side template injection and cross-site scripting attacks.
+app.py:724  render-template-string  (WARNING)
+    Found a template created with string formatting. This is susceptible to server-side template injection and cross-site scripting attacks.
+app.py:757  render-template-string  (WARNING)
+    Found a template created with string formatting. This is susceptible to server-side template injection and cross-site scripting attacks.
+app.py:949  make-response-with-unknown-content  (WARNING)
+    Be careful with `flask.make_response()`. If this response is rendered onto a webpage, this could create a cross-site scripting (XSS) vulnerability. `flask.make_
+app.py:1285  make-response-with-unknown-content  (WARNING)
+    Be careful with `flask.make_response()`. If this response is rendered onto a webpage, this could create a cross-site scripting (XSS) vulnerability. `flask.make_
+app.py:1568  dangerous-subprocess-use-audit  (ERROR)
+    Detected subprocess function 'run' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Aud
+app.py:1629  make-response-with-unknown-content  (WARNING)
+    Be careful with `flask.make_response()`. If this response is rendered onto a webpage, this could create a cross-site scripting (XSS) vulnerability. `flask.make_
+app.py:1815  tainted-sql-string  (ERROR)
+    Detected user input used to manually construct a SQL string. This is usually bad practice because manual construction could accidentally result in a SQL injecti
+app.py:2298  make-response-with-unknown-content  (WARNING)
+    Be careful with `flask.make_response()`. If this response is rendered onto a webpage, this could create a cross-site scripting (XSS) vulnerability. `flask.make_
+app.py:4393  formatted-sql-query  (WARNING)
+    Detected possible formatted SQL query. Use parameterized queries instead.
+app.py:4453  make-response-with-unknown-content  (WARNING)
+    Be careful with `flask.make_response()`. If this response is rendered onto a webpage, this could create a cross-site scripting (XSS) vulnerability. `flask.make_
+static/passkey.js:32  js-open-redirect-from-function  (INFO)
+    The application accepts potentially user-controlled input `r` which can control the location of the current window context. This can lead two types of vulnerabi
+static/passkey.js:65  js-open-redirect-from-function  (INFO)
+    The application accepts potentially user-controlled input `r` which can control the location of the current window context. This can lead two types of vulnerabi
+static/pipeline.js:351  insecure-document-method  (ERROR)
+    User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:351  insecure-innerhtml  (ERROR)
+    User controlled data in a `$('pipe').innerHTML` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:405  insecure-document-method  (ERROR)
+    User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:405  insecure-innerhtml  (ERROR)
+    User controlled data in a `$('pl-lib').innerHTML` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:448  insecure-document-method  (ERROR)
+    User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:448  insecure-innerhtml  (ERROR)
+    User controlled data in a `$('pl-term').innerHTML` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:455  insecure-document-method  (ERROR)
+    User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:455  insecure-innerhtml  (ERROR)
+    User controlled data in a `pv.innerHTML` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:493  insecure-document-method  (ERROR)
+    User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:493  insecure-innerhtml  (ERROR)
+    User controlled data in a `$('paths').innerHTML` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:502  insecure-document-method  (ERROR)
+    User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:502  insecure-innerhtml  (ERROR)
+    User controlled data in a `cap.innerHTML` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:507  insecure-document-method  (ERROR)
+    User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:507  insecure-innerhtml  (ERROR)
+    User controlled data in a `cap.innerHTML` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:522  insecure-document-method  (ERROR)
+    User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:522  insecure-innerhtml  (ERROR)
+    User controlled data in a `$('pl-log').innerHTML` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:535  insecure-document-method  (ERROR)
+    User controlled data in methods like `innerHTML`, `outerHTML` or `document.write` is an anti-pattern that can lead to XSS vulnerabilities
+static/pipeline.js:535  insecure-innerhtml  (ERROR)
+    User controlled data in a `$('pl-info').innerHTML` is an anti-pattern that can lead to XSS vulnerabilities

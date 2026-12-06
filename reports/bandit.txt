@@ -1,0 +1,33 @@
+Bandit 1.9.4 - Python code security scan of app.py (2026-12-06 12:23 UTC)
+
+Result: 0 open issues. 16 findings were reviewed and marked in the code with '# nosec' plus the reason:
+  B608 x6  SQL built with fixed column/table names only; every value uses ? placeholders
+  B105 x2  event names that contain the word 'password', not passwords
+  B110 x3  intentional fallbacks (replace unreadable certificate, YARA timeout, SBOM display)
+  B104 x2  0.0.0.0 used only as a placeholder, and to listen on the network only with --lan
+  B404/B603 subprocess runs Microsoft Defender with a fixed path and arguments, no shell
+  B310     fixed https address of the Have I Been Pwned range API
+
+----- full output -----
+Run started:2026-12-06 12:23:38.232749+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 3935
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 17
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
