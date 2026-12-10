@@ -99,3 +99,5 @@ Keep backups, and do not use it as the only copy of important data.
 ## Author
 
 Manjunath Padgetwar ([github.com/Maninwild](https://github.com/Maninwild))
+
+_Last updated: December 2026_
